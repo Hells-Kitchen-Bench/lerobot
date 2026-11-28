@@ -440,6 +440,14 @@ def build_dataset_frame(
 
 
 def dataset_to_policy_features(features: dict[str, dict]) -> dict[str, PolicyFeature]:
+    """Select the dataset columns a policy uses for observations and actions.
+
+    Args:
+        features: Dataset column names and their storage descriptions.
+
+    Returns:
+        Policy features keyed by dataset column name.
+    """
     # TODO(aliberts): Implement "type" in dataset features and simplify this
     policy_features = {}
     for key, ft in features.items():
@@ -457,7 +465,7 @@ def dataset_to_policy_features(features: dict[str, dict]) -> dict[str, PolicyFea
             type = FeatureType.ENV
         elif key.startswith("observation"):
             type = FeatureType.STATE
-        elif key.startswith("action"):
+        elif key == "action" or key.startswith("action."):
             type = FeatureType.ACTION
         else:
             continue
