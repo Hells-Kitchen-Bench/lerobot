@@ -53,3 +53,19 @@ def test_calculate_episode_data_index():
     episode_data_index = calculate_episode_data_index(dataset)
     assert torch.equal(episode_data_index["from"], torch.tensor([0, 2, 3]))
     assert torch.equal(episode_data_index["to"], torch.tensor([2, 3, 6]))
+
+
+def test_action_features_exclude_provenance():
+    """Keep action columns and omit the per-frame provenance label.
+
+    Args:
+        None.
+
+    Returns:
+        None.
+    """
+    from lerobot.datasets.utils import dataset_to_policy_features
+
+    feature = {"dtype": "float32", "shape": (12,)}
+    features = dataset_to_policy_features(dict.fromkeys(("action", "action.arm", "action_source"), feature))
+    assert set(features) == {"action", "action.arm"}
